@@ -12,8 +12,8 @@ $baseUrl = '/PHP-Databases-Assignments/';
 
     <title><?= htmlspecialchars($pageTitle) ?> | Sortly</title>
 
-    <link rel="stylesheet"
-          href="<?= $baseUrl ?>assets/css/style.css">
+<link rel="stylesheet"
+      href="<?= $baseUrl ?>assets/css/style.css?v=<?= filemtime(__DIR__ . '/../assets/css/style.css') ?>">
 </head>
 
 <body>
