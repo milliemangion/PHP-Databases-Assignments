@@ -443,3 +443,58 @@ select {
         grid-template-columns: 1fr;
     }
 }
+
+/* Recycling centre filters */
+
+.centre-filters {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 32px 0;
+}
+
+.filter-field {
+    flex: 1;
+    min-width: 200px;
+}
+
+.filter-field input,
+.filter-field select {
+    width: 100%;
+}
+
+.clear-filters {
+    color: var(--primary);
+    text-decoration: none;
+    padding: 12px;
+}
+
+.clear-filters:hover {
+    text-decoration: underline;
+}
+
+.opening-hour {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+    border-bottom: 1px solid #eeeeee;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+
+    .centre-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-field {
+        min-width: 0;
+    }
+
+    .clear-filters {
+        text-align: center;
+    }
+}
