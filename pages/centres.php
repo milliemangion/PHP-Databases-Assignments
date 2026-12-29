@@ -189,6 +189,10 @@ require_once __DIR__ . '/../includes/header.php';
     <?php endif; ?>
 
     <!-- Recycling centre cards -->
+    
+    <h2>Find a recycling centre</h2>
+
+    <div id="centres-map"></div>
 
     <div class="centres-grid">
 
@@ -306,6 +310,55 @@ require_once __DIR__ . '/../includes/header.php';
     </p>
 
 </section>
+
+<script>
+
+    // Create the map centred on Malta
+    const map = L.map('centres-map')
+        .setView([35.94, 14.40], 10);
+
+    // Load the OpenStreetMap tiles
+    L.tileLayer(
+        'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+        {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+            maxZoom: 19
+        }
+    ).addTo(map);
+    // Retrieve recycling centres from PHP
+const centres = <?= json_encode(
+    $centres,
+    JSON_HEX_TAG | JSON_HEX_AMP |
+    JSON_HEX_APOS | JSON_HEX_QUOT
+) ?>;
+
+// Create a marker for each recycling centre
+centres.forEach(centre => {
+
+    if (centre.latitude !== null &&
+        centre.longitude !== null) {
+
+        const marker = L.marker([
+            Number(centre.latitude),
+            Number(centre.longitude)
+        ]).addTo(map);
+
+        // Create the marker popup
+        const popup = document.createElement('div');
+
+        const name = document.createElement('strong');
+        name.textContent = centre.centre_name;
+
+        const address = document.createElement('p');
+        address.textContent = centre.address;
+
+        popup.append(name, address);
+
+        marker.bindPopup(popup);
+    }
+
+});
+</script>
 
 <?php
 

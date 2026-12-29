@@ -498,3 +498,14 @@ select {
         text-align: center;
     }
 }
+
+/* Recycling centre map */
+
+#centres-map {
+    height: 400px;
+    width: 100%;
+    border-radius: 16px;
+    margin: 24px 0;
+    border: 1px solid #e1e5df;
+    z-index: 1;
+}
