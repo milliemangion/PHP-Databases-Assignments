@@ -401,3 +401,45 @@ select {
         font-size: 22px;
     }
 }
+
+/* Recycling centres */
+
+.centres-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 32px;
+}
+
+.centre-card {
+    background: white;
+    padding: 28px;
+    border: 1px solid #e1e5df;
+    border-radius: 16px;
+}
+
+.centre-card h2 {
+    color: var(--primary);
+    margin-top: 0;
+}
+
+.centre-card h3 {
+    font-size: 16px;
+    margin-top: 24px;
+}
+
+.centre-card p {
+    margin: 6px 0;
+}
+
+.centre-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+@media (max-width: 768px) {
+    .centres-grid {
+        grid-template-columns: 1fr;
+    }
+}

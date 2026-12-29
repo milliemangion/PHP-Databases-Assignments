@@ -24,6 +24,16 @@ $hoursStmt = $pdo->prepare("
     ORDER BY weekday ASC
 ");
 
+// Prepare the accepted categories query
+$categoriesStmt = $pdo->prepare("
+    SELECT waste_categories.category_name,
+    waste_categories.colour_hex
+    FROM centre_accepted_categories
+    JOIN waste_categories
+    ON centre_accepted_categories.category_id = waste_categories.category_id
+    WHERE centre_accepted_categories.centre_id = :centre_id
+");
+
 // Convert weekday numbers into day names
 $days = [
     1 => 'Monday',
@@ -42,18 +52,31 @@ require_once __DIR__ . '/../includes/header.php';
 <section class="container">
 
     <h1>Recycling Centres</h1>
+    
+    <p>Find recycling centres across Malta and Gozo.</p>
+
+    <div class="centres-grid">
 
     <?php foreach ($centres as $centre): ?>
 
         <?php
-        // Retrieve opening hours for the current centre
+
+        // Retrieve opening hours
         $hoursStmt->execute([
             'centre_id' => $centre['centre_id']
         ]);
 
         $hours = $hoursStmt->fetchAll();
-        ?>
 
+        // Retrieve accepted categories
+        $categoriesStmt->execute([
+            'centre_id' => $centre['centre_id']
+        ]);
+
+        $categories = $categoriesStmt->fetchAll();
+
+        ?>
+        <article class="centre-card">
         <h2><?= htmlspecialchars($centre['centre_name']) ?></h2>
 
         <p><?= htmlspecialchars($centre['address']) ?></p>
@@ -86,7 +109,31 @@ require_once __DIR__ . '/../includes/header.php';
 
         <?php endforeach; ?>
 
+        <h3>Accepted waste</h3>
+
+        <div class="centre-categories">
+
+            <?php foreach ($categories as $category): ?>
+
+                <span class="category-label">
+
+                    <span class="category-dot"
+                        style="background-color: <?= htmlspecialchars($category['colour_hex']) ?>;">
+                    </span>
+
+                    <?= htmlspecialchars($category['category_name']) ?>
+
+                </span>
+
+            <?php endforeach; ?>
+
+        </div>
+    
+    </article>
+    
     <?php endforeach; ?>
+
+        </div>
 
 </section>
 
